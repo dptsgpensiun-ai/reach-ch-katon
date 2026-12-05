@@ -1,0 +1,2944 @@
+<!doctype html>
+<html lang="id" data-theme="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f4f4" id="metaThemeColor" />
+  <meta name="description" content="KATON Reach CH — tool reaction WhatsApp Channel & AM Premium." />
+  <title>KATON — Digital Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .ui-icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+    .mobile-nav-btn .ui-icon{width:21px;height:21px}
+    .hero-pill-btn .ui-icon{margin-right:7px}
+    #admin-open .ui-icon{width:16px;height:16px;margin-right:5px}
+
+    /* ==========================================================================
+       1. DESIGN TOKENS & 8-THEME ARCHITECTURE
+       ========================================================================== */
+    :root,
+    [data-theme="normal"] {
+      --paper: #f4f4f4;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eeeeee;
+      --bg-glass: #ffffff;
+      --ink: #111111;
+      --ink-secondary: #454545;
+      --muted: #666666;
+      --line: #171717;
+      --line-subtle: #d4d4d4;
+      --border-width: 2px;
+      --border-style: solid;
+      --lime: #111111;
+      --accent: #111111;
+      --accent-fg: #ffffff;
+      --accent-soft: #e6e6e6;
+      --shadow: 6px 6px 0 #111111;
+      --shadow-sm: 4px 4px 0 #111111;
+      --shadow-hover: 2px 2px 0 #111111;
+      --focus-ring: 3px 3px 0 #111111;
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
+      --radius-pill: 0px;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --success-bg: #eeeeee;
+      --success-ink: #111111;
+      --success-border: #111111;
+      --error-bg: #ffffff;
+      --error-ink: #111111;
+      --error-border: #111111;
+      --backdrop-blur: none;
+      --body-pattern: none;
+      --hero-stroke: 2px #111111;
+      --stamp-rotate: 2deg;
+      --btn-translate: 2px;
+    }
+
+    /* 2. PINKY CUTE */
+    [data-theme="pinky-cute"] {
+      --paper: #fff5f8;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #ffe4ee;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --ink: #4a152b;
+      --ink-secondary: #7a3552;
+      --muted: #a6637e;
+      --line: #f3b6cf;
+      --line-subtle: #f9d8e6;
+      --border-width: 2px;
+      --border-style: solid;
+      --lime: #e14d82;
+      --accent: #e14d82;
+      --accent-fg: #ffffff;
+      --accent-soft: #ffd6e6;
+      --shadow: 0 12px 28px -6px rgba(225, 77, 130, 0.18), 0 4px 10px -2px rgba(225, 77, 130, 0.1);
+      --shadow-sm: 0 6px 16px -4px rgba(225, 77, 130, 0.15);
+      --shadow-hover: 0 14px 30px -4px rgba(225, 77, 130, 0.26);
+      --focus-ring: 0 0 0 4px rgba(225, 77, 130, 0.25);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: #eefbf3;
+      --success-ink: #166534;
+      --success-border: #86efac;
+      --error-bg: #fff1f2;
+      --error-ink: #9f1239;
+      --error-border: #fda4af;
+      --backdrop-blur: none;
+      --body-pattern: radial-gradient(circle at 15% 15%, rgba(255, 182, 211, 0.35) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(255, 205, 226, 0.4) 0%, transparent 50%);
+      --hero-stroke: 2px #e14d82;
+      --stamp-rotate: 1.5deg;
+      --btn-translate: -1px;
+    }
+
+    /* 3. BLUE SKY */
+    [data-theme="blue-sky"] {
+      --paper: #f0f7ff;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #e0effe;
+      --bg-glass: rgba(255, 255, 255, 0.94);
+      --ink: #0c2e4e;
+      --ink-secondary: #335c81;
+      --muted: #6487a8;
+      --line: #bae0fd;
+      --line-subtle: #d9edff;
+      --border-width: 1.5px;
+      --border-style: solid;
+      --lime: #0284c7;
+      --accent: #0284c7;
+      --accent-fg: #ffffff;
+      --accent-soft: #e0f2fe;
+      --shadow: 0 12px 30px -8px rgba(2, 132, 199, 0.14), 0 4px 12px -2px rgba(12, 46, 78, 0.06);
+      --shadow-sm: 0 4px 12px rgba(2, 132, 199, 0.1);
+      --shadow-hover: 0 16px 32px -6px rgba(2, 132, 199, 0.22);
+      --focus-ring: 0 0 0 4px rgba(14, 165, 233, 0.25);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: #ecfdf5;
+      --success-ink: #065f46;
+      --success-border: #6ee7b7;
+      --error-bg: #fef2f2;
+      --error-ink: #991b1b;
+      --error-border: #fca5a5;
+      --backdrop-blur: none;
+      --body-pattern: linear-gradient(180deg, #e6f3ff 0%, #f0f7ff 45%, #f8fbff 100%);
+      --hero-stroke: 2px #0284c7;
+      --stamp-rotate: 0deg;
+      --btn-translate: -1px;
+    }
+
+    /* 4. GLASSMORPHISM */
+    [data-theme="glassmorphism"] {
+      --paper: #e8eef8;
+      --bg-elevated: rgba(255, 255, 255, 0.68);
+      --bg-subtle: rgba(255, 255, 255, 0.48);
+      --bg-glass: rgba(255, 255, 255, 0.72);
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #475569;
+      --line: rgba(255, 255, 255, 0.78);
+      --line-subtle: rgba(148, 163, 184, 0.35);
+      --border-width: 1.5px;
+      --border-style: solid;
+      --lime: #4f46e5;
+      --accent: #4f46e5;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(79, 70, 229, 0.14);
+      --shadow: 0 16px 36px -8px rgba(30, 41, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 8px 20px -4px rgba(30, 41, 59, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow-hover: 0 20px 40px -8px rgba(79, 70, 229, 0.22);
+      --focus-ring: 0 0 0 4px rgba(79, 70, 229, 0.28);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: rgba(220, 252, 231, 0.85);
+      --success-ink: #14532d;
+      --success-border: rgba(34, 197, 94, 0.5);
+      --error-bg: rgba(254, 226, 226, 0.88);
+      --error-ink: #7f1d1d;
+      --error-border: rgba(239, 68, 68, 0.5);
+      --backdrop-blur: blur(18px) saturate(160%);
+      --body-pattern:
+        radial-gradient(at 12% 18%, rgba(99, 102, 241, 0.26) 0px, transparent 48%),
+        radial-gradient(at 88% 15%, rgba(14, 165, 233, 0.24) 0px, transparent 45%),
+        radial-gradient(at 52% 85%, rgba(236, 72, 153, 0.18) 0px, transparent 50%),
+        linear-gradient(135deg, #e2e8f0 0%, #eef2ff 50%, #e0f2fe 100%);
+      --hero-stroke: 2px #4f46e5;
+      --stamp-rotate: 1deg;
+      --btn-translate: -1px;
+    }
+
+    /* 5. NEOBRUTALISM */
+    [data-theme="neobrutalism"] {
+      --paper: #fffdf0;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #fde047;
+      --bg-glass: #ffffff;
+      --ink: #000000;
+      --ink-secondary: #1f1f1f;
+      --muted: #4b4b4b;
+      --line: #000000;
+      --line-subtle: #000000;
+      --border-width: 3px;
+      --border-style: solid;
+      --lime: #ff5c39;
+      --accent: #ff5c39;
+      --accent-fg: #000000;
+      --accent-soft: #fde047;
+      --shadow: 7px 7px 0 #000000;
+      --shadow-sm: 4px 4px 0 #000000;
+      --shadow-hover: 2px 2px 0 #000000;
+      --focus-ring: 4px 4px 0 #000000;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: #a7f3d0;
+      --success-ink: #000000;
+      --success-border: #000000;
+      --error-bg: #fecdd3;
+      --error-ink: #000000;
+      --error-border: #000000;
+      --backdrop-blur: none;
+      --body-pattern: radial-gradient(#000000 1px, transparent 1px);
+      --hero-stroke: 2.5px #000000;
+      --stamp-rotate: 2.5deg;
+      --btn-translate: 3px;
+    }
+
+    /* 6. MONOCHROME NEOBRUTALISM V2 */
+    [data-theme="mono-neobrutalism-v2"] {
+      --paper: #e6e6e6;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #d4d4d4;
+      --bg-glass: #ffffff;
+      --ink: #000000;
+      --ink-secondary: #222222;
+      --muted: #525252;
+      --line: #000000;
+      --line-subtle: #000000;
+      --border-width: 3px;
+      --border-style: solid;
+      --lime: #000000;
+      --accent: #000000;
+      --accent-fg: #ffffff;
+      --accent-soft: #d4d4d4;
+      --shadow: 8px 8px 0 #000000;
+      --shadow-sm: 5px 5px 0 #000000;
+      --shadow-hover: 2px 2px 0 #000000;
+      --focus-ring: 4px 4px 0 #000000;
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
+      --radius-pill: 0px;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: #e5e5e5;
+      --success-ink: #000000;
+      --success-border: #000000;
+      --error-bg: #ffffff;
+      --error-ink: #000000;
+      --error-border: #000000;
+      --backdrop-blur: none;
+      --body-pattern:
+        linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+      --hero-stroke: 3px #000000;
+      --stamp-rotate: -1.5deg;
+      --btn-translate: 3px;
+    }
+
+    /* 7. GREEN FOREST */
+    [data-theme="green-forest"] {
+      --paper: #f1f5f2;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #e3ece5;
+      --bg-glass: rgba(255, 255, 255, 0.95);
+      --ink: #11261c;
+      --ink-secondary: #2d4c3e;
+      --muted: #587868;
+      --line: #b7d1c0;
+      --line-subtle: #d5e5da;
+      --border-width: 1.5px;
+      --border-style: solid;
+      --lime: #1b4332;
+      --accent: #1b4332;
+      --accent-fg: #ffffff;
+      --accent-soft: #d8f3dc;
+      --shadow: 0 12px 28px -8px rgba(27, 67, 50, 0.14), 0 4px 10px -2px rgba(17, 38, 28, 0.06);
+      --shadow-sm: 0 4px 12px rgba(27, 67, 50, 0.09);
+      --shadow-hover: 0 16px 32px -6px rgba(27, 67, 50, 0.22);
+      --focus-ring: 0 0 0 4px rgba(45, 106, 79, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --success-bg: #e6f4ea;
+      --success-ink: #134e2a;
+      --success-border: #86efac;
+      --error-bg: #fef2f2;
+      --error-ink: #991b1b;
+      --error-border: #fca5a5;
+      --backdrop-blur: none;
+      --body-pattern: radial-gradient(circle at 90% 10%, rgba(116, 198, 157, 0.18) 0%, transparent 45%);
+      --hero-stroke: 2px #1b4332;
+      --stamp-rotate: 0.5deg;
+      --btn-translate: -1px;
+    }
+
+    /* 8. GOLDEN ELIXIR */
+    [data-theme="golden-elixir"] {
+      --paper: #0e0d0b;
+      --bg-elevated: #171512;
+      --bg-subtle: #221f1a;
+      --bg-glass: rgba(23, 21, 18, 0.92);
+      --ink: #f6f1e5;
+      --ink-secondary: #cfc5b1;
+      --muted: #968c79;
+      --line: #463c28;
+      --line-subtle: #2c261c;
+      --border-width: 1.5px;
+      --border-style: solid;
+      --lime: #d4af37;
+      --accent: #d4af37;
+      --accent-fg: #0e0d0b;
+      --accent-soft: rgba(212, 175, 55, 0.16);
+      --shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.12);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 18px 42px -4px rgba(212, 175, 55, 0.22);
+      --focus-ring: 0 0 0 3px rgba(212, 175, 55, 0.35);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Cinzel', 'Space Grotesk', serif;
+      --success-bg: rgba(22, 101, 52, 0.28);
+      --success-ink: #bbf7d0;
+      --success-border: #22c55e;
+      --error-bg: rgba(153, 27, 27, 0.3);
+      --error-ink: #fecaca;
+      --error-border: #ef4444;
+      --backdrop-blur: blur(12px);
+      --body-pattern:
+        radial-gradient(circle at 80% 12%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(180, 136, 37, 0.08) 0%, transparent 45%);
+      --hero-stroke: 1.5px #d4af37;
+      --stamp-rotate: 0deg;
+      --btn-translate: -1px;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE & RESET
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      background-image: var(--body-pattern);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+    }
+
+    [data-theme="neobrutalism"] body {
+      background-size: 22px 22px;
+    }
+
+    [data-theme="mono-neobrutalism-v2"] body {
+      background-size: 28px 28px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. APP SHELL LAYOUT (SIDEBAR + HEADER + WORKSPACE)
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 78px minmax(0, 1fr);
+    }
+
+    /* --- SIDEBAR --- */
+    .app-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 12px;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border-right: var(--border-width) var(--border-style) var(--line);
+      z-index: 40;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 12px;
+      border-bottom: var(--border-width) var(--border-style) var(--line-subtle);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      font-size: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brandmark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-collapse-btn {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .sidebar-collapse-btn:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .sidebar-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px;
+      margin: 4px 0 6px;
+      white-space: nowrap;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border: var(--border-width) var(--border-style) transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font: 700 13px var(--font-sans);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .sidebar-link:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .sidebar-link.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-link .nav-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-link .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: var(--border-width) var(--border-style) var(--line-subtle);
+    }
+
+    /* Collapsed Sidebar Adjustments */
+    .app-shell.sidebar-collapsed .brand-text-wrap,
+    .app-shell.sidebar-collapsed .sidebar-group-label,
+    .app-shell.sidebar-collapsed .sidebar-link span:not(.nav-icon),
+    .app-shell.sidebar-collapsed .sidebar-theme-card-info {
+      display: none;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-header {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-link {
+      justify-content: center;
+      padding: 11px 6px;
+    }
+
+    /* --- MAIN WORKSPACE & TOPBAR --- */
+    .app-workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 26px 80px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .workspace-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .workspace-breadcrumb strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .status-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .nav a,
+    .topbar-btn {
+      font: 700 12px var(--font-sans);
+      text-decoration: none;
+      padding: 9px 12px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .nav a:hover,
+    .topbar-btn:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+      transform: translateY(-1px);
+    }
+
+    .theme-trigger-btn {
+      background: var(--accent-soft);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER & RECOGNIZABLE CROW/MANGA BRAND ASSET
+       ========================================================================== */
+    .hero {
+      padding: 18px 0 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main-card {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 3.2vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6.5vw, 76px);
+      line-height: 0.92;
+      letter-spacing: -0.075em;
+      margin: 18px 0 14px;
+      font-weight: 700;
+    }
+
+    h1 span {
+      display: block;
+      -webkit-text-stroke: var(--hero-stroke);
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      font-size: 15px;
+      margin: 0 0 20px;
+    }
+
+    .hero-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .hero-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font: 700 12px var(--font-sans);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hero-pill-btn.secondary {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .hero-pill-btn:hover {
+      transform: translate(var(--btn-translate), var(--btn-translate));
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Original Hero Stamp + Integrated Manga/Crow Emblem */
+    .hero-stamp {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      transform: rotate(var(--stamp-rotate));
+      width: 100%;
+      max-width: 390px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .hero-stamp:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .stamp-top {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--border-width) var(--border-style) var(--line-subtle);
+      padding-bottom: 10px;
+    }
+
+    /* Recognizable Manga/Crow Banner Asset Container */
+    .manga-crow-banner {
+      position: relative;
+      margin: 14px 0;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: #111111;
+      color: #ffffff;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .manga-crow-banner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .stamp-mid-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stamp-emoji {
+      font-size: 42px;
+      line-height: 1.1;
+    }
+
+    .stamp-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: -0.06em;
+      line-height: 0.95;
+      font-weight: 700;
+    }
+
+    .stamp-bottom {
+      border-top: var(--border-width) var(--border-style) var(--line);
+      margin-top: 14px;
+      padding-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       5. DASHBOARD QUICK OVERVIEW STRIP
+       ========================================================================== */
+    .dashboard-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .metric-info span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-info strong {
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      display: block;
+    }
+
+    .metric-info small {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .metric-icon {
+      width: 44px;
+      height: 44px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. TOOL SECTIONS & CARDS (REACH CH, AM PREMIUM, MORE TO COME)
+       ========================================================================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .app-section {
+      scroll-margin-top: 90px;
+      transition: opacity 0.2s ease;
+    }
+
+    .app-section.view-hidden {
+      display: none !important;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 10px 0 16px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.5vw, 32px);
+      letter-spacing: -0.05em;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .section-dot-badge {
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .section-head p {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0;
+      padding: 5px 10px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+    }
+
+    .tool-card {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.8vw, 34px);
+      max-width: 860px;
+      margin-bottom: 12px;
+    }
+
+    .tool-card-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: var(--border-width) var(--border-style) var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .tool-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .tool-tag {
+      padding: 4px 9px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 700;
+      font-size: 13px;
+      flex: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .field {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    input,
+    textarea {
+      font: inherit;
+      min-width: 0;
+      width: 100%;
+      padding: 14px 15px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      outline: none;
+      resize: vertical;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      box-shadow: var(--focus-ring);
+      border-color: var(--accent);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 28px;
+      padding: 6px 11px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+    }
+
+    .verify .check {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      background: var(--bg-elevated);
+    }
+
+    .verify.good {
+      color: var(--success-ink);
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .verify.bad {
+      color: var(--error-ink);
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .helper {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 8px 0 0;
+    }
+
+    .emoji-examples {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+    }
+
+    .chip {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font: 600 13px var(--font-sans);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: var(--shadow-sm);
+      padding: 15px 18px;
+      font: 700 14px var(--font-sans);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translate(var(--btn-translate), var(--btn-translate));
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.8;
+      cursor: wait;
+      transform: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn.busy {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      vertical-align: -2px;
+      margin-right: 8px;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Result Feedback Box */
+    .result {
+      display: none;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 20px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result.success {
+      background: var(--success-bg);
+      color: var(--success-ink);
+      border-color: var(--success-border);
+    }
+
+    .result.error {
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border-color: var(--error-border);
+      border-style: dashed;
+    }
+
+    .result strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .result .result-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pop 0.25s ease-out;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0.2; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .result pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 12px/1.55 var(--font-mono);
+      margin: 12px 0 0;
+      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    .divider {
+      height: var(--border-width);
+      background: var(--line-subtle);
+      margin: 24px 0;
+    }
+
+    #amStatusKirim {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink) !important;
+      padding: 10px 12px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      margin-bottom: 12px;
+    }
+
+    .dev-card {
+      border: var(--border-width) dashed var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      max-width: 860px;
+    }
+
+    .dev-icon {
+      font-size: 26px;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .dev-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .dev-card p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .footer {
+      border-top: var(--border-width) var(--border-style) var(--line);
+      margin-top: 48px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .footer span:last-child {
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       7. THEME CUSTOMIZATION DRAWER / MODAL (8 THEMES)
+       ========================================================================== */
+    #theme-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-y: auto;
+    }
+
+    #theme-panel[hidden] {
+      display: none !important;
+    }
+
+    .theme-modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3vw, 28px);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .theme-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: var(--border-width) var(--border-style) var(--line-subtle);
+      margin-bottom: 18px;
+    }
+
+    .theme-modal-head h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    .theme-modal-head p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .theme-modal-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .theme-option-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .theme-option-btn:hover {
+      border-color: var(--line);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-option-btn.active {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-active-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--accent-fg);
+      display: none;
+    }
+
+    .theme-option-btn.active .theme-active-tag {
+      display: inline-block;
+    }
+
+    .theme-option-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: block;
+    }
+
+    .theme-option-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. ADMIN PANEL (THEME-AWARE REDESIGN, PRESERVING ALL DOM IDS)
+       ========================================================================== */
+    #admin-open {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9990;
+      padding: 12px 18px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font: 800 13px var(--font-sans);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    #admin-open:hover {
+      transform: translate(var(--btn-translate), var(--btn-translate));
+      box-shadow: var(--shadow-hover);
+    }
+
+    #admin-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow-y: auto;
+      padding: 24px 16px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+    }
+
+    #admin-panel[hidden] {
+      display: none !important;
+    }
+
+    #admin-panel .admin-card {
+      width: 100%;
+      max-width: 600px;
+      margin: 24px auto;
+      padding: clamp(20px, 4vw, 28px);
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-family: var(--font-sans);
+    }
+
+    #admin-panel h2 {
+      margin-top: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.04em;
+    }
+
+    #admin-panel input,
+    #admin-panel button {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 6px 0;
+      padding: 12px 14px;
+      border: var(--border-width) var(--border-style) var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font-sans);
+    }
+
+    #admin-panel button {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #admin-panel button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #admin-panel .admin-close {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    #admin-status {
+      padding: 12px 14px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    #admin-history {
+      padding-left: 0;
+      list-style: none;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    #admin-history li {
+      margin: 8px 0;
+      padding: 11px 13px;
+      border: var(--border-width) var(--border-style) var(--line-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      overflow-wrap: anywhere;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    #admin-usage {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       9. MOBILE BOTTOM NAVIGATION & RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9980;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border-top: var(--border-width) var(--border-style) var(--line);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font: 700 10px var(--font-sans);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .mobile-nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--line);
+    }
+
+    .mobile-nav-btn span:first-child {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell,
+      .app-shell.sidebar-collapsed {
+        grid-template-columns: 1fr;
+      }
+
+      .app-sidebar {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .wrap {
+        padding: 14px 14px 96px;
+      }
+
+      #admin-open {
+        bottom: 76px;
+        right: 14px;
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .topbar {
+        position: static;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 8px;
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(44px, 14vw, 68px);
+      }
+
+      .hero-stamp {
+        max-width: none;
+        width: 100%;
+        transform: none;
+      }
+
+      .dashboard-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .theme-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .input-wrap {
+        flex-direction: column;
+      }
+    }
+
+
+    /* AM Finder tool */
+    .amfinder-card{background:var(--bg-elevated);border:var(--border-width) var(--border-style) var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);display:grid;gap:18px}
+    .amfinder-intro{color:var(--muted);line-height:1.65;max-width:720px}
+    .amfinder-form{display:flex;gap:10px;flex-wrap:wrap}
+    .amfinder-form input{flex:1;min-width:220px;background:var(--bg-subtle);color:var(--ink);border:1px solid var(--line-subtle);border-radius:var(--radius-md);padding:14px 15px;font:inherit}
+    .amfinder-submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:var(--radius-md);padding:13px 18px;background:var(--accent);color:var(--accent-fg);font:700 13px var(--font-sans);cursor:pointer;min-height:48px}
+    .amfinder-submit svg,.amfinder-result svg,.amfinder-title-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .amfinder-submit:disabled{opacity:.55;cursor:wait}
+    .amfinder-status{display:none;padding:12px 14px;border:1px solid var(--line-subtle);border-radius:var(--radius-md);color:var(--ink-secondary);line-height:1.5;overflow-wrap:anywhere}
+    .amfinder-status.show{display:block}.amfinder-status.error{border-color:var(--error-border);background:var(--error-bg);color:var(--error-ink)}
+    .amfinder-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+    .amfinder-result{border:1px solid var(--line-subtle);border-radius:var(--radius-md);padding:15px;background:var(--bg-glass);display:grid;gap:10px;min-width:0}
+    .amfinder-result h3{font-size:14px;margin:0;overflow-wrap:anywhere}.amfinder-result p{font-size:12px;color:var(--muted);margin:0;line-height:1.5;overflow-wrap:anywhere}
+    .amfinder-result a{color:var(--accent);font-weight:700;font-size:12px;overflow-wrap:anywhere}.amfinder-result .amfinder-submit{width:100%;text-decoration:none}
+    .amfinder-title-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent)}
+    .amfinder-empty{padding:18px;border:1px dashed var(--line-subtle);border-radius:var(--radius-md);color:var(--muted);font-size:13px}
+    .amfinder-footnote{font-size:11px;color:var(--muted);line-height:1.5}
+
+  .nav-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+  
+    /* Lightweight pop-bounce motion: transform only, no opacity/blur/glow loops. */
+    @keyframes lvPopBounce {
+      0% { transform: translateY(14px) scale(.96); }
+      58% { transform: translateY(-5px) scale(1.015); }
+      78% { transform: translateY(2px) scale(.995); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    body.lv-entering .app-shell { animation: lvPopBounce .48s cubic-bezier(.2,.8,.25,1) both; }
+    body.lv-entering .mobile-bottom-nav { animation: lvPopBounce .42s cubic-bezier(.2,.8,.25,1) .08s both; }
+    .app-section,.hero-card,.metric-card,.amfinder-card,.dev-card,.theme-option-btn {
+      animation: lvPopBounce .42s cubic-bezier(.2,.8,.25,1) both;
+    }
+    .app-section:nth-of-type(2){animation-delay:.035s}
+    .app-section:nth-of-type(3){animation-delay:.07s}
+    .app-section:nth-of-type(4){animation-delay:.105s}
+    .amfinder-result { animation: lvPopBounce .34s cubic-bezier(.2,.8,.25,1) both; }
+    .hero-pill-btn,.btn,.amfinder-submit,.mobile-nav-btn,.topbar-btn {
+      transition: transform .16s cubic-bezier(.2,.8,.25,1), box-shadow .16s ease;
+    }
+    .hero-pill-btn:hover,.btn:hover,.amfinder-submit:hover,.topbar-btn:hover { transform: translateY(-2px); }
+    .hero-pill-btn:active,.btn:active,.amfinder-submit:active,.mobile-nav-btn:active,.topbar-btn:active {
+      transform: translateY(2px) scale(.98);
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- ================= SIDEBAR NAVIGATION (DESKTOP) ================= -->
+    <aside class="app-sidebar" aria-label="Navigasi aplikasi">
+      <div class="sidebar-top">
+        <div class="sidebar-header">
+          <a class="brand" href="#home" data-view-target="all" aria-label="KATON beranda">
+            <span class="brandmark">L/</span>
+            <span class="brand-text-wrap">
+              <span>KATON<span style="color:var(--muted)">®</span></span>
+              <span class="brand-sub">Digital Tool Hub</span>
+            </span>
+          </a>
+          <button class="sidebar-collapse-btn" id="sidebarToggleBtn" type="button" title="Lipat / Buka Sidebar" aria-label="Lipat atau buka sidebar">⇄</button>
+        </div>
+
+        <div>
+          <div class="sidebar-group-label">WORKSPACE</div>
+          <nav class="sidebar-nav" aria-label="Menu utama">
+            <button class="sidebar-link active" type="button" data-view-target="all">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+              <span>Dashboard Semua</span>
+              <span class="nav-badge">HUB</span>
+            </button>
+            <button class="sidebar-link" type="button" data-view-target="reach">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg></span>
+              <span>Reach CH</span>
+              <span class="nav-badge">01</span>
+            </button>
+            <button class="sidebar-link" type="button" data-view-target="amprem">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
+              <span>AM Premium</span>
+              <span class="nav-badge">02</span>
+            </button>
+            <button class="sidebar-link" type="button" data-view-target="amfind">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg></span>
+              <span>Cari Preset AM</span>
+              <span class="nav-badge">03</span>
+            </button>
+            <button class="sidebar-link" type="button" data-view-target="coming">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/></svg></span>
+              <span>More to Come</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <div class="sidebar-group-label">SISTEM & KUSTOMISASI</div>
+          <div class="sidebar-nav">
+            <button class="sidebar-link" type="button" id="sidebarThemeBtn">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.7 1.7 0 0 1 1-3.2H17a4 4 0 0 0 4-4c0-4-4-7.1-9-7.1Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg></span>
+              <span>Tema Tampilan</span>
+              <span class="nav-badge" id="sidebarActiveThemeBadge">Normal</span>
+            </button>
+            <button class="sidebar-link" type="button" id="sidebarAdminTrigger">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13.5 2 1.2-2 3.5-2.2-1.1a8 8 0 0 1-2 .9L14.5 20h-5l-.3-2a8 8 0 0 1-2-.9L5 18.2 3 14.7l2-1.2a8 8 0 0 1 0-2.4l-2-1.2L5 6.4l2.2 1.1a8 8 0 0 1 2-.9l.3-2h5l.3 2a8 8 0 0 1 2 .9L19 6.4l2 3.5-2 1.2a8 8 0 0 1 0 2.4Z"/></svg></span>
+              <span>Panel Admin</span>
+            </button>
+            <a class="sidebar-link" href="https://about-van.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span>About Creator</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-theme-card-info" style="font-size:11px;color:var(--muted);padding:0 6px;line-height:1.5;">
+          <strong style="color:var(--ink);display:block;">KATON HUB v2</strong>
+          8 Active Themes · Protected API Contract
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <div class="app-workspace">
+      <div class="wrap">
+        <!-- TOPBAR -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <a class="brand" href="#home" data-view-target="all" aria-label="KATON beranda" style="font-size:18px;">
+              <span class="brandmark" style="width:30px;height:30px;font-size:14px;">L/</span>
+              <span>KATON<span style="color:var(--muted)">®</span></span>
+            </a>
+            <div class="workspace-breadcrumb">
+              <span>/</span>
+              <strong id="activeWorkspaceLabel">Dashboard Semua Tool</strong>
+            </div>
+            <div class="status-live-pill" title="Endpoint siap digunakan">
+              <span class="status-live-dot"></span>
+              <span>ONLINE</span>
+            </div>
+          </div>
+
+          <nav class="nav" aria-label="Navigasi cepat">
+            <a href="#reach" data-view-target="reach">REACH CH ↘</a>
+            <a href="#amprem" data-view-target="amprem">AM PREMIUM ↘</a>
+            <a href="#amfind" data-view-target="amfind">CARI PRESET AM ↘</a>
+            <button class="topbar-btn theme-trigger-btn" id="openThemeModalBtn" type="button" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.7 1.7 0 0 1 1-3.2H17a4 4 0 0 0 4-4c0-4-4-7.1-9-7.1Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg> <span id="currentThemeLabel">Tema: Normal</span>
+            </button>
+            <a href="https://about-van.vercel.app/" target="_blank" rel="noopener noreferrer">ABOUT ↗</a>
+          </nav>
+        </header>
+
+        <main id="home">
+          <!-- HERO SECTION WITH PRESERVED STAMP & MANGA/CROW ASSET -->
+          <section class="hero app-section" data-section-id="hero">
+            <div class="hero-main-card">
+              <div>
+                <div class="eyebrow"><span class="dot"></span> DIGITAL TOOL HUB</div>
+                <h1>MAKE IT<br><span>WORK.</span></h1>
+                <p>Kumpulan tool praktis buat kebutuhan digital klean. Reaction Channel, AM Premium, dan lainnya.</p>
+              </div>
+              <div class="hero-quick-actions">
+                <a class="hero-pill-btn" href="#reach" data-view-target="reach"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg> Buka Reach CH</a>
+                <a class="hero-pill-btn secondary" href="#amprem" data-view-target="amprem"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg> Buka AM Premium</a>
+                <button class="hero-pill-btn secondary" type="button" id="heroThemeQuickBtn"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.7 1.7 0 0 1 1-3.2H17a4 4 0 0 0 4-4c0-4-4-7.1-9-7.1Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg> Ganti Tema (8 Mode)</button>
+              </div>
+            </div>
+
+            <div class="hero-stamp">
+              <div class="stamp-top">
+                <span>KATON / TOOL HUB #001</span>
+                <span>VERIFIED</span>
+              </div>
+
+              <!-- Recognizable Manga / Crow Brand Banner Illustration -->
+              <div class="manga-crow-banner" role="img" aria-label="KATON Manga Crow Brand Banner">
+                <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="mangaScreen" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.14)" />
+                    </pattern>
+                  </defs>
+                  <!-- Base Manga Frame -->
+                  <rect width="400" height="225" fill="#0d0d0d" />
+                  <rect width="400" height="225" fill="url(#mangaScreen)" />
+                  <!-- Speed Lines -->
+                  <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5">
+                    <line x1="0" y1="20" x2="400" y2="95" />
+                    <line x1="0" y1="65" x2="400" y2="120" />
+                    <line x1="0" y1="180" x2="400" y2="135" />
+                    <line x1="0" y1="215" x2="400" y2="155" />
+                    <line x1="80" y1="0" x2="290" y2="225" />
+                  </g>
+                  <!-- Crimson/Stark Moon Halo -->
+                  <circle cx="290" cy="92" r="62" fill="#f4f4f4" />
+                  <circle cx="290" cy="92" r="56" fill="none" stroke="#0d0d0d" stroke-width="2.5" stroke-dasharray="10 5" />
+                  <!-- Stylized Manga Crow Silhouette -->
+                  <path d="M105 162 C138 118, 178 88, 232 76 C214 62, 185 52, 148 56 C188 34, 235 34, 266 56 C276 48, 294 46, 308 54 L338 50 L316 68 C319 82, 310 98, 294 108 C326 112, 356 128, 376 154 C336 144, 298 144, 268 154 C244 166, 212 186, 172 196 L186 172 C158 174, 130 170, 105 162 Z" fill="#0d0d0d" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  <!-- Crow Sharp Eye -->
+                  <polygon points="292,58 305,55 298,64" fill="#ffffff" />
+                  <!-- Manga Panel Callout Tag -->
+                  <rect x="16" y="16" width="118" height="26" fill="#ffffff" stroke="#0d0d0d" stroke-width="2" />
+                  <text x="24" y="33" fill="#0d0d0d" font-family="Space Grotesk, monospace" font-weight="700" font-size="11" letter-spacing="1.5">CROW // EDITION</text>
+                  <text x="18" y="206" fill="rgba(255,255,255,0.72)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10" letter-spacing="2">KATON VISUAL SIGNATURE</text>
+                </svg>
+              </div>
+
+              <div class="stamp-mid-row">
+                <div class="stamp-title">YOUR<br>TOOLS.</div>
+                <div class="stamp-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/></svg></div>
+              </div>
+              <div class="stamp-bottom">
+                <span>WHITE × DARK</span>
+                <span>BUILT BY KATON</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- QUICK NAVIGATION METRIC CARDS -->
+          <div class="dashboard-metrics app-section" data-section-id="metrics" aria-label="Ringkasan tool">
+            <button class="metric-card" type="button" data-view-target="reach">
+              <div class="metric-info">
+                <span>TOOL 01 · WHATSAPP</span>
+                <strong>Reach CH Executor</strong>
+                <small>Auto multi-emoji reaction channel</small>
+              </div>
+              <div class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></div>
+            </button>
+
+            <button class="metric-card" type="button" data-view-target="amprem">
+              <div class="metric-info">
+                <span>TOOL 02 · CREATIVE</span>
+                <strong>AM Premium</strong>
+                <small>Aktivasi via email & magic link</small>
+              </div>
+              <div class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+            </button>
+
+            <button class="metric-card" type="button" id="metricThemeCard">
+              <div class="metric-info">
+                <span>APPEARANCE · 8 MODE</span>
+                <strong id="metricThemeName">Normal Mode</strong>
+                <small>Klik untuk kustomisasi antarmuka</small>
+              </div>
+              <div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.7 1.7 0 0 1 1-3.2H17a4 4 0 0 0 4-4c0-4-4-7.1-9-7.1Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg></div>
+            </button>
+          </div>
+
+          <div class="tools-grid">
+            <!-- ================= FITUR 1: REACH CH ================= -->
+            <section id="reach" class="app-section" data-section-id="reach">
+              <div class="section-head">
+                <h2>REACH CH<span class="section-dot-badge">.</span></h2>
+                <p>01 / REACTION EXECUTOR</p>
+              </div>
+              <div class="tool-card">
+                <div class="tool-card-header-bar">
+                  <div class="tool-card-meta">
+                    <span class="tool-tag">WHATSAPP CHANNEL</span>
+                    <span>Eksekusi reaction instan ke postingan channel publik</span>
+                  </div>
+                </div>
+
+                <div class="step"><div class="num">01</div><h3>ISI NAMA KLEAN</h3></div>
+                <div class="field">
+                  <label for="reactName">NAMA UNTUK RIWAYAT</label>
+                  <input id="reactName" type="text" maxlength="40" placeholder="Contoh: Leo" autocomplete="nickname" required>
+                  <p class="helper">Nama ini akan dicatat di riwayat admin. Gunakan nama panggilan; nama tidak diverifikasi sebagai identitas.</p>
+                </div>
+
+                <div class="step"><div class="num">02</div><h3>ISI LINK POSTINGAN CH KLEAN</h3></div>
+                <div class="field">
+                  <label for="postUrl">LINK POSTINGAN WHATSAPP CHANNEL</label>
+                  <input id="postUrl" type="url" inputmode="url" placeholder="https://whatsapp.com/channel/..." autocomplete="url">
+                  <div class="verify" id="verifyStatus" aria-live="polite">
+                    <span class="check">?</span><span>Menunggu link untuk diverifikasi</span>
+                  </div>
+                  <p class="helper">Gunakan link postingan channel yang valid, bukan hanya link beranda WhatsApp.</p>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="step"><div class="num">03</div><h3>INPUT EMOJI</h3></div>
+                <div class="field">
+                  <label for="emojis">EMOJI REACTION</label>
+                  <input id="emojis" type="text" placeholder="Contoh: 🔥, ❤️, 🚀" autocomplete="off">
+                  <p class="helper">Boleh satu atau beberapa emoji. Pisahkan setiap emoji dengan koma.</p>
+                  <div class="emoji-examples">
+                    <button class="chip" type="button" data-emoji="🔥"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-1 4-2 5 0-5-3-8-5-10 0 5-3 7-3 12 0 4 3 7 7 7Z"/></svg> Fire</button>
+                    <button class="chip" type="button" data-emoji="❤️"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg> Love</button>
+                    <button class="chip" type="button" data-emoji="👍"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 4-7c2 0 3 2 2 4l-1 3h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg> Like</button>
+                    <button class="chip" type="button" data-emoji="🚀"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1-2 4-2 4s3-.5 4-2M9 13l-2-2c2-4 6-7 12-8 0 6-4 10-8 12l-2-2ZM9 13l-2 5 5-2M14 7h.01"/></svg> Rocket</button>
+                    <button class="chip" type="button" data-emoji="😂"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M8.5 9h.01M15.5 9h.01"/></svg> LOL</button>
+                  </div>
+                </div>
+
+                <button class="btn" id="executeBtn" type="button">EKSEKUSI CUY ↗</button>
+                <div class="result" id="result" role="status" aria-live="polite"></div>
+              </div>
+            </section>
+
+            <!-- ================= FITUR 2: AM PREMIUM ================= -->
+            <section id="amprem" class="app-section" data-section-id="amprem">
+              <div class="section-head">
+                <h2>AM PREMIUM<span class="section-dot-badge">.</span></h2>
+                <p>02 / ALIGHT MOTION</p>
+              </div>
+              <div class="tool-card">
+                <div class="tool-card-header-bar">
+                  <div class="tool-card-meta">
+                    <span class="tool-tag">ALIGHT MOTION</span>
+                    <span>Alur 2-langkah: kirim tautan autentikasi & verifikasi magic link</span>
+                  </div>
+                </div>
+
+                <div class="step"><div class="num">01</div><h3>MASUKIN EMAIL KLEAN</h3></div>
+                <div class="field">
+                  <label for="amEmail">EMAIL ALIGHT MOTION</label>
+                  <input id="amEmail" type="email" placeholder="user@gmail.com" autocomplete="email">
+                  <p class="helper">Pastikan email aktif dan terdaftar di aplikasi Alight Motion.</p>
+                  <button class="btn" id="amSendBtn" type="button" style="margin-top:15px;">KIRIM LINK</button>
+                </div>
+
+                <!-- Step 2 (Hidden dulu) -->
+                <div id="amStep2" style="display:none;">
+                  <div class="divider"></div>
+                  <div class="step"><div class="num">02</div><h3>TEMPEL LINK VERIFIKASI</h3></div>
+                  <div class="field">
+                    <p id="amStatusKirim"></p>
+                    <label for="amLink">LINK VERIFIKASI DARI EMAIL</label>
+                    <textarea id="amLink" rows="3" placeholder="https://alightcreative.com/auth/..."></textarea>
+                    <p class="helper">Copy link dari email verifikasi, lalu paste di sini.</p>
+                  </div>
+                  <button class="btn" id="amExecBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1-2 4-2 4s3-.5 4-2M9 13l-2-2c2-4 6-7 12-8 0 6-4 10-8 12l-2-2ZM9 13l-2 5 5-2M14 7h.01"/></svg> EKSEKUSI CUYY</button>
+                </div>
+
+                <div class="result" id="amResult" role="status" aria-live="polite"></div>
+              </div>
+            </section>
+
+            <!-- ================= FITUR 3: MORE TO COME ================= -->
+            <!-- ================= FITUR 3: AM PRESET FINDER ================= -->
+            <section id="amfind" class="app-section" data-section-id="amfind">
+              <div class="section-head">
+                <h2>CARI PRESET AM<span class="section-dot-badge">.</span></h2>
+                <p>Temukan preset Alight Motion dari kata kunci atau pindai tautan video.</p>
+              </div>
+              <div class="amfinder-card">
+                <div style="display:flex;align-items:flex-start;gap:13px">
+                  <div class="amfinder-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg></div>
+                  <div><h3 style="margin:0 0 6px;font-size:18px">AM Preset Finder</h3><p class="amfinder-intro" style="margin:0">Tempel tautan video TikTok untuk memeriksa tautan preset yang ditemukan pada deskripsi dan komentar publik.</p></div>
+                </div>
+                <form class="amfinder-form" id="amFinderForm">
+                  <input id="amFinderQuery" name="query" type="text" minlength="10" maxlength="1000" inputmode="url" placeholder="Tempel link video TikTok di sini..." autocomplete="url" required aria-label="Tautan video TikTok">
+                  <button class="amfinder-submit" id="amFinderSubmit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>PINDAI LINK</span></button>
+                </form>
+                <div id="amFinderStatus" class="amfinder-status" role="status" aria-live="polite"></div>
+                <div id="amFinderResults" class="amfinder-results" aria-live="polite"><div class="amfinder-empty">Hasil pemindaian akan tampil di sini setelah kamu menempel link video TikTok.</div></div>
+                <p class="amfinder-footnote">Hasil bergantung pada layanan AM Finder dan tautan publik yang tersedia. Jangan masukkan kata sandi atau data pribadi. Tautan preset berasal dari sumber pihak ketiga; periksa sebelum membuka atau mengunduh.</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="comingTitle" class="app-section" data-section-id="coming">
+              <div class="section-head">
+                <h2 id="comingTitle">MORE TO COME<span class="section-dot-badge">.</span></h2>
+                <p>IN DEVELOPMENT</p>
+              </div>
+              <div class="dev-card">
+                <div class="dev-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/></svg></div>
+                <div>
+                  <strong>FITUR LAIN MASIH TAHAP PENGEMBANGAN</strong>
+                  <p>Fitur lainnya sedang dikembangkan dan akan hadir setelah siap. Stay tuned.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <span>© <span id="year"></span> KATON</span>
+          <span>MADE WITH INTENTION. MULTI-THEME APP HUB BY DESIGN.</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi bawah seluler">
+    <button class="mobile-nav-btn active" type="button" data-view-target="all">
+      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-view-target="reach">
+      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span>
+      <span>Reach CH</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-view-target="amprem">
+      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>
+      <span>AM Prem</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" id="mobileThemeBtn">
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.7 1.7 0 0 1 1-3.2H17a4 4 0 0 0 4-4c0-4-4-7.1-9-7.1Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg></span>
+      <span>Tema</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" id="mobileAdminBtn">
+      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg></span>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- ================= THEME SELECTOR MODAL (8 EXACT THEMES) ================= -->
+  <section id="theme-panel" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle" hidden>
+    <div class="theme-modal-card">
+      <div class="theme-modal-head">
+        <div>
+          <h2 id="themeModalTitle">Kustomisasi Tema Antarmuka</h2>
+          <p>Pilih dari 8 tema desain. Perubahan langsung diterapkan & disimpan otomatis.</p>
+        </div>
+        <div class="theme-modal-actions">
+          <button class="topbar-btn" id="resetThemeNormalBtn" type="button" title="Kembalikan ke tema Normal">↺ Reset Normal</button>
+          <button class="topbar-btn" id="closeThemeModalBtn" type="button" aria-label="Tutup pemilih tema">✕ Tutup</button>
+        </div>
+      </div>
+
+      <div class="theme-grid" id="themeOptionsGrid">
+        <button class="theme-option-btn active" type="button" data-theme-select="normal">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#f4f4f4"></span>
+            <span class="swatch-dot" style="background:#111111"></span>
+            <span class="swatch-dot" style="background:#ffffff"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">1. Normal</span>
+          <span class="theme-option-desc">Tampilan asli KATON. Monokrom kontras tinggi dengan garis tegas.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="pinky-cute">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#fff5f8"></span>
+            <span class="swatch-dot" style="background:#e14d82"></span>
+            <span class="swatch-dot" style="background:#ffd6e6"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">2. Pinky Cute</span>
+          <span class="theme-option-desc">Palet rose-pink lembut, sudut membulat, aksen hangat dan dewasa.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="blue-sky">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#f0f7ff"></span>
+            <span class="swatch-dot" style="background:#0284c7"></span>
+            <span class="swatch-dot" style="background:#bae0fd"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">3. Blue Sky</span>
+          <span class="theme-option-desc">Nuansa biru langit cerah, kartu bersih modern, dan kontras tenang.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="glassmorphism">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#e8eef8"></span>
+            <span class="swatch-dot" style="background:#4f46e5"></span>
+            <span class="swatch-dot" style="background:#38bdf8"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">4. Glassmorphism</span>
+          <span class="theme-option-desc">Panel kaca berlapis dengan backdrop blur halus dan gradien ambient.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="neobrutalism">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#fffdf0"></span>
+            <span class="swatch-dot" style="background:#ff5c39"></span>
+            <span class="swatch-dot" style="background:#fde047"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">5. Neobrutalism</span>
+          <span class="theme-option-desc">Tipografi berani, outline tebal 3px, warna pop, dan bayangan offset tajam.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="mono-neobrutalism-v2">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#e6e6e6"></span>
+            <span class="swatch-dot" style="background:#000000"></span>
+            <span class="swatch-dot" style="background:#ffffff"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">6. Monochrome Neobrutalism V2</span>
+          <span class="theme-option-desc">Editorial hitam-putih-abu arsitektural, grid halus, dan shadow brutalist.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="green-forest">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#f1f5f2"></span>
+            <span class="swatch-dot" style="background:#1b4332"></span>
+            <span class="swatch-dot" style="background:#74c69d"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">7. Green Forest</span>
+          <span class="theme-option-desc">Hijau hutan zamrud, sage alami, dan atmosfer organik yang tenang.</span>
+        </button>
+
+        <button class="theme-option-btn" type="button" data-theme-select="golden-elixir">
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:#0e0d0b"></span>
+            <span class="swatch-dot" style="background:#d4af37"></span>
+            <span class="swatch-dot" style="background:#221f1a"></span>
+            <span class="theme-active-tag">AKTIF</span>
+          </div>
+          <span class="theme-option-title">8. Golden Elixir</span>
+          <span class="theme-option-desc">Permukaan charcoal gelap mewah dengan aksen emas metalik & tipografi klasik.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= PRESERVED APPLICATION SCRIPT (REACH CH & AM PREMIUM) ================= -->
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // ================= LOGIKA REACH CH =================
+  const nameInput=document.getElementById('reactName');
+  const urlInput=document.getElementById('postUrl');
+  const emojiInput=document.getElementById('emojis');
+  const verifyStatus=document.getElementById('verifyStatus');
+  const executeBtn=document.getElementById('executeBtn');
+  const result=document.getElementById('result');
+  try { nameInput.value = localStorage.getItem('react_display_name') || ''; } catch {}
+  nameInput.addEventListener('change',()=>{try{localStorage.setItem('react_display_name',nameInput.value.trim().slice(0,40))}catch{}});
+
+  function validateChannelUrl(value){try{const u=new URL(value.trim());return (u.protocol==='https:'||u.protocol==='http:') && (u.hostname==='whatsapp.com'||u.hostname.endsWith('.whatsapp.com')||u.hostname==='www.whatsapp.com') && /\/channel\/[^/]+\/[^/]+/i.test(u.pathname)}catch{return false}}
+  function setVerify(kind,message){verifyStatus.className='verify'+(kind?' '+kind:'');verifyStatus.innerHTML='<span class="check">'+(kind==='good'?'✓':kind==='bad'?'!':'?')+'</span><span>'+message+'</span>'}
+  urlInput.addEventListener('input',()=>{const v=urlInput.value.trim();if(!v){setVerify('','Menunggu link untuk diverifikasi');return}if(validateChannelUrl(v)){setVerify('good','LINK TERVERIFIKASI · FORMAT VALID')}else{setVerify('bad','Link belum valid. Periksa format URL postingan channel.')}});
+  document.querySelectorAll('[data-emoji]').forEach(b=>b.addEventListener('click',()=>{const e=b.dataset.emoji;const current=emojiInput.value.trim();emojiInput.value=current?current+', '+e:e;emojiInput.focus()}));
+  function showResult(kind,title,message,raw){result.className='result show '+kind;result.replaceChildren();const strong=document.createElement('strong');const mark=document.createElement('span');mark.className='result-mark';mark.textContent=kind==='success'?'✓':'!';strong.append(mark,document.createTextNode(title));const p=document.createElement('div');p.textContent=message;result.append(strong,p);if(raw!==undefined){const pre=document.createElement('pre');pre.setAttribute('aria-label','Respons asli API');pre.textContent=JSON.stringify(raw,null,2);result.append(pre)}}
+  executeBtn.addEventListener('click',async()=>{
+    const name=nameInput.value.trim().replace(/\s+/g,' ').slice(0,40);const url=urlInput.value.trim();const emojis=emojiInput.value.trim();result.className='result';
+    if(!name){showResult('error','NAMA BELUM DIISI','Isi nama atau nama panggilan dulu agar masuk ke riwayat.');nameInput.focus();return}
+    try { localStorage.setItem('react_display_name',name); } catch {}
+    if(!validateChannelUrl(url)){setVerify('bad','Link belum valid. Masukkan link postingan WhatsApp Channel.');urlInput.focus();showResult('error','LINK BELUM VALID','Pastikan link berupa URL postingan WhatsApp Channel dengan format yang benar.');return}
+    setVerify('good','LINK TERVERIFIKASI · FORMAT VALID');
+    if(!emojis){showResult('error','EMOJI BELUM DIISI','Masukkan minimal satu emoji reaction.');emojiInput.focus();return}
+    if(emojis.split(',').some(x=>!x.trim())){showResult('error','FORMAT EMOJI BELUM TEPAT','Pisahkan emoji dengan koma, contohnya 🔥, ❤️, 🚀.');emojiInput.focus();return}
+    executeBtn.disabled=true;executeBtn.classList.add('busy');executeBtn.innerHTML='<span class="spinner" aria-hidden="true"></span> PROSES BRE…';showResult('success','PROSES BRE','Request sedang dikirim ke React API. Tunggu respons asli dari server.');
+    try{
+      const response=await fetch('/api/react',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,url,emojis})});
+      const text = await response.text();
+      let payload;
+      try { payload = JSON.parse(text); } catch(e) { throw new Error("API React belum terpasang."); }
+      
+      if(!response.ok||payload.status===false){showResult('error','EKSEKUSI GAGAL',payload.msg||payload.message||'Permintaan gagal diproses.',payload);}
+      else{showResult('success','SUCCESS · REACTION DIPROSES',payload.msg||'API mengembalikan status berhasil.',payload);}
+    }catch(e){showResult('error','GAGAL TERHUBUNG KE SERVER', e.message || 'Periksa deployment dan konfigurasi API.');}
+    finally{executeBtn.disabled=false;executeBtn.classList.remove('busy');executeBtn.textContent='EKSEKUSI CUY ↗'}
+  });
+
+
+  // ================= LOGIKA AM PREMIUM (DENGAN LOCALSTORAGE) =================
+  const amEmail = document.getElementById('amEmail');
+  const amSendBtn = document.getElementById('amSendBtn');
+  const amStep2 = document.getElementById('amStep2');
+  const amStatusKirim = document.getElementById('amStatusKirim');
+  const amLink = document.getElementById('amLink');
+  const amExecBtn = document.getElementById('amExecBtn');
+  const amResult = document.getElementById('amResult');
+
+  // Cek localStorage pas halaman dimuat
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedEmail = localStorage.getItem('am_email');
+    if (savedEmail) {
+      amEmail.value = savedEmail;
+      amStep2.style.display = 'block';
+      amStatusKirim.innerText = "Sesi email tersimpan. Silakan paste link verifikasi.";
+      amSendBtn.textContent = 'GANTI EMAIL';
+      amSendBtn.style.opacity = '0.7';
+    }
+  });
+
+  amSendBtn.addEventListener('click', async () => {
+    const email = amEmail.value.trim();
+    if(!email || !email.includes('@')) {
+        amResult.className = 'result show error';
+        amResult.innerHTML = '<strong>!</strong> EMAIL TIDAK VALID';
+        return;
+    }
+    
+    amSendBtn.disabled = true;
+    amSendBtn.textContent = 'MENGIRIM...';
+    amResult.className = 'result show';
+    amResult.innerHTML = '<strong><span class="spinner" aria-hidden="true"></span> MENGIRIM LINK...</strong>';
+
+    try {
+      const res = await fetch('/api/send-link', { 
+        method: 'POST', 
+        headers: {'Content-Type': 'application/json'}, 
+        body: JSON.stringify({email}) 
+      });
+      
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch(e) { throw new Error("API belum terpasang di Vercel"); }
+      
+      if(data.success) {
+        // Simpan email ke localStorage
+        localStorage.setItem('am_email', email);
+        
+        amResult.className = 'result';
+        amStatusKirim.innerText = "Link berhasil dikirim. Cek inbox/spam.";
+        amStep2.style.display = 'block';
+        amSendBtn.textContent = 'LINK TERKIRIM';
+      } else {
+        amResult.className = 'result show error';
+        amResult.innerHTML = `<strong>!</strong> GAGAL KIRIM: ${data.message || data.error}`;
+        amSendBtn.disabled = false;
+        amSendBtn.textContent = 'KIRIM LINK';
+      }
+    } catch (e) {
+        amResult.className = 'result show error';
+        amResult.innerHTML = `<strong>!</strong> ERROR: ${e.message}`;
+        amSendBtn.disabled = false;
+        amSendBtn.textContent = 'KIRIM LINK';
+    }
+  });
+
+  amExecBtn.addEventListener('click', async () => {
+    const email = amEmail.value.trim();
+    const magicLink = amLink.value.trim();
+    if(!magicLink) {
+        amResult.className = 'result show error';
+        amResult.innerHTML = '<strong>!</strong> LINK VERIFIKASI KOSONG';
+        return;
+    }
+    
+    amExecBtn.disabled = true;
+    amExecBtn.textContent = 'MEMPROSES...';
+    amResult.className = 'result show success';
+    amResult.innerHTML = '<strong><span class="spinner" aria-hidden="true"></span> MEMPROSES PREMIUM...</strong>';
+
+    try {
+      const res = await fetch('/api/verify', { 
+        method: 'POST', 
+        headers: {'Content-Type': 'application/json'}, 
+        body: JSON.stringify({email, magicLink}) 
+      });
+      
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch(e) { throw new Error("API belum terpasang di Vercel"); }
+      
+      if(data.success) {
+        amResult.className = 'result show success';
+        amResult.innerHTML = '<strong>✓ PREMIUM AKTIF!</strong><div>Alight Motion Premium berhasil diaktifkan.</div>';
+        amExecBtn.textContent = 'BERHASIL!';
+        
+        // Hapus sesi email karena udah sukses
+        localStorage.removeItem('am_email');
+      } else {
+        amResult.className = 'result show error';
+        amResult.innerHTML = `<strong>!</strong> GAGAL: ${data.message || data.error}`;
+        amExecBtn.disabled = false;
+        amExecBtn.textContent = 'EKSEKUSI CUYY';
+      }
+    } catch (e) {
+        amResult.className = 'result show error';
+        amResult.innerHTML = `<strong>!</strong> ERROR: ${e.message}`;
+        amExecBtn.disabled = false;
+        amExecBtn.textContent = 'EKSEKUSI CUYY';
+    }
+  });
+</script>
+
+<script>
+(() => {
+  "use strict";
+  const form = document.getElementById("amFinderForm");
+  if (!form) return;
+  const query = document.getElementById("amFinderQuery");
+  const submit = document.getElementById("amFinderSubmit");
+  const status = document.getElementById("amFinderStatus");
+  const results = document.getElementById("amFinderResults");
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const isTikTokVideo = (value) => {
+    try {
+      const u = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
+      const hostOK = u.hostname === "tiktok.com" || u.hostname.endsWith(".tiktok.com");
+      const longVideo = /\/@[^/]+\/video\/\d+/.test(u.pathname);
+      const shortShare = u.hostname === "vt.tiktok.com" &&
+        /^\/[A-Za-z0-9_-]{5,}\/?$/.test(u.pathname);
+      return hostOK && (longVideo || /\/t\//.test(u.pathname) || shortShare);
+    } catch (_) { return false; }
+  };
+  function setStatus(message, error = false) {
+    status.textContent = message;
+    status.className = "amfinder-status show" + (error ? " error" : "");
+  }
+  function safeLink(url, label) {
+    if (!url || !/^https?:\/\//i.test(url)) return "";
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label || url) + '</a>';
+  }
+  function renderPresetData(data) {
+    results.innerHTML = "";
+    const presets = Array.isArray(data.preset) ? data.preset : [];
+    if (!presets.length) {
+      results.innerHTML = '<div class="amfinder-empty">' + esc(data.pesan || "Tidak ditemukan tautan preset pada deskripsi atau komentar publik video ini.") + '</div>';
+    } else {
+      for (const preset of presets) {
+        const card = document.createElement("article");
+        card.className = "amfinder-result";
+        card.innerHTML = '<h3>' + esc(preset.judul || ("Preset #" + (preset.no || ""))) + '</h3>' +
+          '<p>' + esc([preset.tipe, preset.ukuran_file, preset.rasio, preset.diperoleh_dari].filter(Boolean).join(" · ") || "Tautan preset ditemukan") + '</p>' +
+          '<div>' + safeLink(preset.url, "BUKA TAUTAN PRESET") + '</div>' +
+          (preset.komentar ? '<p>' + esc(preset.komentar.slice(0, 240)) + '</p>' : '');
+        results.appendChild(card);
+      }
+    }
+    if (data.tautan_video) {
+      const source = document.createElement("p");
+      source.className = "amfinder-footnote";
+      source.innerHTML = "Video sumber: " + safeLink(data.tautan_video, "buka video TikTok");
+      results.prepend(source);
+    }
+  }
+  async function scan(value) {
+    submit.disabled = true;
+    submit.querySelector("span").textContent = "MEMINDAI...";
+    setStatus("Sedang memindai deskripsi dan komentar publik video TikTok...");
+    results.innerHTML = '<div class="amfinder-empty">Menghubungi layanan pemindai. Tunggu sebentar...</div>';
+    try {
+      const response = await fetch("/api/am-finder", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({query:value}),
+        cache:"no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || (data.success === false && data.error)) {
+        throw new Error(data.error || data.pesan || "Pemindaian gagal.");
+      }
+      renderPresetData(data);
+      setStatus(data.success
+        ? "Selesai. Ditemukan " + (data.preset || []).length + " tautan preset."
+        : (data.pesan || "Pemindaian selesai, tidak ada tautan preset yang ditemukan."));
+    } catch (error) {
+      results.innerHTML = '<div class="amfinder-empty">Layanan tidak berhasil memproses permintaan.</div>';
+      setStatus(error.message || "Terjadi kesalahan. Coba lagi nanti.", true);
+    } finally {
+      submit.disabled = false;
+      submit.querySelector("span").textContent = "PINDAI LINK";
+    }
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = query.value.trim();
+    if (!isTikTokVideo(value)) {
+      setStatus("Tempel tautan video TikTok yang valid, bukan kata kunci atau link profil.", true);
+      query.focus();
+      return;
+    }
+    scan(value);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  document.body.classList.add("lv-entering");
+  const finish = () => document.body.classList.remove("lv-entering");
+  window.addEventListener("load", () => window.setTimeout(finish, 1100), { once: true });
+  window.setTimeout(finish, 1800);
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("lv-visible"); observer.unobserve(entry.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".app-section, .hero-card, .metric-card, .amfinder-card, .dev-card").forEach((el) => observer.observe(el));
+  }
+})();
+</script>
+
+<!-- ===== KATON ADMIN PANEL (PRESERVED MARKUP & LOGIC) ===== -->
+<button id="admin-open" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-1.8-1L15.6 3h-2.8l-.3 2.2a8 8 0 0 0-1.8 1L9 5.5 7.6 7.9 9 9a8 8 0 0 0 0 6l-1.4 1.1L9 18.5l1.7-.7a8 8 0 0 0 1.8 1l.3 2.2h2.8l.3-2.2a8 8 0 0 0 1.8-1l1.7.7 1.4-2.4z"/></svg> ADMIN</button>
+
+<section id="admin-panel" hidden>
+  <div class="admin-card">
+    <h2>KATON · Admin</h2>
+    <p>Kontrol React Tools dan pantau riwayat penggunaan.</p>
+
+    <button id="admin-close" class="admin-close" type="button">
+      ✕ Tutup Panel
+    </button>
+
+    <div id="admin-login-area">
+      <label for="admin-password">Password Admin</label>
+      <input
+        id="admin-password"
+        type="password"
+        placeholder="Masukkan password admin"
+        autocomplete="current-password"
+      />
+      <button id="admin-login" type="button">Login Admin</button>
+    </div>
+
+    <div id="admin-controls" hidden>
+      <p id="admin-status">Memuat status...</p>
+      <p id="admin-usage">Pemakaian hari ini: -</p>
+
+      <button id="admin-toggle" type="button">
+        Tutup / Buka React Tools
+      </button>
+
+      <button id="admin-refresh" type="button">
+        ↻ Refresh Riwayat
+      </button>
+
+      <h3>Riwayat Penggunaan</h3>
+      <ul id="admin-history"></ul>
+
+      <button id="admin-logout" class="admin-close" type="button">
+        Logout
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  let password = "";
+  let paused = false;
+  let busy = false;
+  let liveRefreshTimer = null;
+
+  $("admin-open").addEventListener("click", () => {
+    $("admin-panel").hidden = false;
+    if (password) refreshAll();
+    if (liveRefreshTimer) clearInterval(liveRefreshTimer);
+    liveRefreshTimer = setInterval(() => {
+      if (!$("admin-panel").hidden && password && !busy) refreshAll();
+    }, 15000);
+  });
+
+  function stopLiveRefresh() {
+    if (liveRefreshTimer) clearInterval(liveRefreshTimer);
+    liveRefreshTimer = null;
+  }
+
+  $("admin-close").addEventListener("click", () => {
+    $("admin-panel").hidden = true;
+    stopLiveRefresh();
+  });
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      ...options,
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": password,
+        ...(options.headers || {})
+      }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request gagal.");
+    }
+
+    return data;
+  }
+
+  async function loadStatus() {
+    const data = await api("/api/admin?action=status");
+
+    paused = Boolean(data.paused);
+
+    $("admin-status").textContent = paused
+      ? "TOOLS REACT TUTUP DULU AKHH"
+      : "React Tools sedang dibuka";
+
+    $("admin-toggle").textContent = paused
+      ? "Buka React Tools"
+      : "Tutup React Tools";
+  }
+
+  async function loadHistory() {
+    const data = await api("/api/admin?action=history");
+
+    $("admin-usage").textContent =
+      `Request dari website hari ini: ${data.usedToday} (bukan sisa kuota provider)`;
+
+    const list = $("admin-history");
+    list.replaceChildren();
+
+    if (!data.history || data.history.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "Belum ada riwayat.";
+      list.appendChild(li);
+      return;
+    }
+
+    for (const item of data.history) {
+      const li = document.createElement("li");
+
+      let waktu = "Waktu tidak tersedia";
+      const timestamp = item.time || item.at;
+      if (timestamp) {
+        const date = new Date(timestamp);
+        if (!Number.isNaN(date.getTime())) {
+          waktu = new Intl.DateTimeFormat("id-ID", {
+            timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric",
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+          }).format(date) + " WIB";
+        }
+      }
+      li.textContent = [
+        item.name ? `Nama: ${item.name}` : "Nama: (riwayat lama)",
+        waktu,
+        item.status || "-",
+        item.httpStatus ? `HTTP ${item.httpStatus}` : "",
+        item.url ? `URL: ${item.url}` : ""
+      ].filter(Boolean).join(" · ");
+
+      list.appendChild(li);
+    }
+  }
+
+  async function refreshAll() {
+    if (busy) return;
+
+    busy = true;
+    $("admin-refresh").disabled = true;
+    $("admin-toggle").disabled = true;
+
+    try {
+      await loadStatus();
+      await loadHistory();
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      busy = false;
+      $("admin-refresh").disabled = false;
+      $("admin-toggle").disabled = false;
+    }
+  }
+
+  $("admin-login").addEventListener("click", async () => {
+    const entered = $("admin-password").value;
+
+    if (!entered) {
+      alert("Masukkan password admin.");
+      return;
+    }
+
+    password = entered;
+    $("admin-login").disabled = true;
+
+    try {
+      // Endpoint riwayat memerlukan password yang valid.
+      await loadHistory();
+      await loadStatus();
+
+      $("admin-login-area").hidden = true;
+      $("admin-controls").hidden = false;
+      $("admin-password").value = "";
+    } catch (error) {
+      password = "";
+      alert("Login gagal: " + error.message);
+    } finally {
+      $("admin-login").disabled = false;
+    }
+  });
+
+  $("admin-toggle").addEventListener("click", async () => {
+    if (busy) return;
+
+    busy = true;
+    $("admin-toggle").disabled = true;
+
+    try {
+      await api("/api/admin", {
+        method: "POST",
+        body: JSON.stringify({ paused: !paused })
+      });
+
+      await loadStatus();
+      await loadHistory();
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      busy = false;
+      $("admin-toggle").disabled = false;
+    }
+  });
+
+  $("admin-refresh").addEventListener("click", refreshAll);
+
+  $("admin-logout").addEventListener("click", () => {
+    stopLiveRefresh();
+    password = "";
+    paused = false;
+
+    $("admin-controls").hidden = true;
+    $("admin-login-area").hidden = false;
+    $("admin-password").value = "";
+  });
+})();
+</script>
+<!-- ===== END KATON ADMIN PANEL ===== -->
+
+<!-- ===== ISOLATED APP SHELL & 8-THEME CONTROLLER ===== -->
+<script>
+(() => {
+  "use strict";
+
+  const THEME_STORAGE_KEY = "katon_theme";
+  const SIDEBAR_STORAGE_KEY = "katon_sidebar_collapsed";
+
+  const THEMES = {
+    "normal": { label: "Normal", metaColor: "#f4f4f4" },
+    "pinky-cute": { label: "Pinky Cute", metaColor: "#fff5f8" },
+    "blue-sky": { label: "Blue Sky", metaColor: "#f0f7ff" },
+    "glassmorphism": { label: "Glassmorphism", metaColor: "#e8eef8" },
+    "neobrutalism": { label: "Neobrutalism", metaColor: "#fffdf0" },
+    "mono-neobrutalism-v2": { label: "Monochrome V2", metaColor: "#e6e6e6" },
+    "green-forest": { label: "Green Forest", metaColor: "#f1f5f2" },
+    "golden-elixir": { label: "Golden Elixir", metaColor: "#0e0d0b" }
+  };
+
+  const VIEW_LABELS = {
+    "all": "Dashboard Semua Tool",
+    "reach": "01 / Reach CH Executor",
+    "amprem": "02 / AM Premium",
+    "amfind": "03 / Cari Preset AM",
+    "coming": "In Development"
+  };
+
+  const htmlEl = document.documentElement;
+  const appShell = document.getElementById("appShell");
+  const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+  const themePanel = document.getElementById("theme-panel");
+  const currentThemeLabel = document.getElementById("currentThemeLabel");
+  const sidebarActiveThemeBadge = document.getElementById("sidebarActiveThemeBadge");
+  const metricThemeName = document.getElementById("metricThemeName");
+  const metaThemeColor = document.getElementById("metaThemeColor");
+  const activeWorkspaceLabel = document.getElementById("activeWorkspaceLabel");
+
+  function applyTheme(themeKey, persist = true) {
+    const validKey = Object.prototype.hasOwnProperty.call(THEMES, themeKey) ? themeKey : "normal";
+    const info = THEMES[validKey];
+
+    htmlEl.setAttribute("data-theme", validKey);
+
+    if (currentThemeLabel) currentThemeLabel.textContent = "Tema: " + info.label;
+    if (sidebarActiveThemeBadge) sidebarActiveThemeBadge.textContent = info.label;
+    if (metricThemeName) metricThemeName.textContent = info.label;
+    if (metaThemeColor) metaThemeColor.setAttribute("content", info.metaColor);
+
+    document.querySelectorAll("[data-theme-select]").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-theme-select") === validKey;
+      btn.classList.toggle("active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, validKey);
+      } catch {}
+    }
+  }
+
+  // Load saved theme preference (defaults to 'normal')
+  let initialTheme = "normal";
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored && Object.prototype.hasOwnProperty.call(THEMES, stored)) {
+      initialTheme = stored;
+    }
+  } catch {}
+  applyTheme(initialTheme, false);
+
+  // Theme Modal Controls
+  function openThemeModal() {
+    if (themePanel) themePanel.hidden = false;
+  }
+
+  function closeThemeModal() {
+    if (themePanel) themePanel.hidden = true;
+  }
+
+  ["openThemeModalBtn", "sidebarThemeBtn", "heroThemeQuickBtn", "metricThemeCard", "mobileThemeBtn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", openThemeModal);
+  });
+
+  const closeThemeBtn = document.getElementById("closeThemeModalBtn");
+  if (closeThemeBtn) closeThemeBtn.addEventListener("click", closeThemeModal);
+
+  const resetThemeBtn = document.getElementById("resetThemeNormalBtn");
+  if (resetThemeBtn) {
+    resetThemeBtn.addEventListener("click", () => {
+      applyTheme("normal", true);
+    });
+  }
+
+  if (themePanel) {
+    themePanel.addEventListener("click", (e) => {
+      if (e.target === themePanel) closeThemeModal();
+    });
+  }
+
+  document.querySelectorAll("[data-theme-select]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const chosen = btn.getAttribute("data-theme-select");
+      applyTheme(chosen, true);
+    });
+  });
+
+  // Escape key closes modals
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (themePanel && !themePanel.hidden) closeThemeModal();
+    }
+  });
+
+  // Sidebar Collapse State
+  try {
+    if (localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1" && appShell) {
+      appShell.classList.add("sidebar-collapsed");
+    }
+  } catch {}
+
+  if (sidebarToggleBtn && appShell) {
+    sidebarToggleBtn.addEventListener("click", () => {
+      const collapsed = appShell.classList.toggle("sidebar-collapsed");
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? "1" : "0");
+      } catch {}
+    });
+  }
+
+  // Workspace View Switching (Non-destructive: keeps all nodes in DOM)
+  function switchWorkspaceView(viewKey) {
+    const mode = VIEW_LABELS[viewKey] ? viewKey : "all";
+    if (activeWorkspaceLabel) {
+      activeWorkspaceLabel.textContent = VIEW_LABELS[mode];
+    }
+
+    document.querySelectorAll(".app-section").forEach((sec) => {
+      const secId = sec.getAttribute("data-section-id");
+      if (mode === "all") {
+        sec.classList.remove("view-hidden");
+      } else {
+        sec.classList.toggle("view-hidden", secId !== mode);
+      }
+    });
+
+    document.querySelectorAll(".sidebar-link[data-view-target], .mobile-nav-btn[data-view-target]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-view-target") === mode);
+    });
+  }
+
+  document.querySelectorAll("[data-view-target]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const targetView = trigger.getAttribute("data-view-target");
+      switchWorkspaceView(targetView);
+    });
+  });
+
+  // Connect Sidebar & Mobile Admin buttons to existing #admin-open button
+  const adminOpenBtn = document.getElementById("admin-open");
+  ["sidebarAdminTrigger", "mobileAdminBtn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn && adminOpenBtn) {
+      btn.addEventListener("click", () => adminOpenBtn.click());
+    }
+  });
+})();
+</script>
+</body>
+</html>
